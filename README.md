@@ -1,6 +1,11 @@
 # SakuraSpeed
 Sakura Speed - Anime-style racing game with cute girls driving fast cars. Built with modern HTML5.  2026 
 
+
+MANGANIME72 STUDIOS 
+
+afiliar de system gregory pc rif: 16541976-2 
+
 **Sakura Speed** is a fun anime-style racing game where cute Japanese girls drive high-speed cars under a bright blue sky.
 
 Built with modern **HTML5**, CSS and JavaScript.
@@ -12,6 +17,7 @@ Built with modern **HTML5**, CSS and JavaScript.
 - Beautiful blue sky environments
 - Responsive and runs directly in the browser
 
+
 ## Demo
 Coming soon...
 
@@ -19,7 +25,6 @@ Coming soon...
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/systemgregorypc666/SakuraSpeed.git
 
 Open index.html in your browser
 or use a local server (recommended):
@@ -38,3 +43,10 @@ Roadmap
  Sound effects & music
  Difficulty modes
  Mobile controls
+
+
+
+
+
+git clone https://github.com/systemgregorypc666/SakuraSpeed.git
+
