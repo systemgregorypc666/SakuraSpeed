@@ -2,27 +2,31 @@ export class Car {
     constructor(x, y) {
         this.x = x;
         this.y = y;
-        this.width = 56;
-        this.height = 100;
+        this.width = 58;
+        this.height = 105;
         this.speed = 0;
-        this.maxSpeed = 480;
-        this.acceleration = 320;
-        this.friction = 140;
-        this.turnSpeed = 280;
-        this.angle = 0; // pequeña inclinación al girar
+        this.baseMaxSpeed = 460;
+        this.maxSpeed = 460;
+        this.acceleration = 300;
+        this.friction = 150;
+        this.turnSpeed = 290;
+        this.angle = 0;
+        this.boostPoints = 0;
     }
 
-    resetPosition(canvasWidth, canvasHeight) {
-        this.x = canvasWidth / 2;
-        this.y = canvasHeight - 180;
+    resetPosition(w, h) {
+        this.x = w / 2;
+        this.y = h - 190;
     }
 
     update(input, dt) {
-        // Acelerar / Frenar
+        // Aceleración con boost
+        const accel = this.acceleration + (this.boostPoints * 25);
+
         if (input.up) {
-            this.speed += this.acceleration * dt;
+            this.speed += accel * dt;
         } else if (input.down) {
-            this.speed -= this.acceleration * 1.8 * dt;
+            this.speed -= accel * 1.7 * dt;
         } else {
             if (this.speed > 0) {
                 this.speed -= this.friction * dt;
@@ -30,21 +34,21 @@ export class Car {
             }
         }
 
+        this.maxSpeed = this.baseMaxSpeed + (this.boostPoints * 18);
         this.speed = Math.max(0, Math.min(this.speed, this.maxSpeed));
 
-        // Girar
         if (this.speed > 30) {
             if (input.left) {
-                this.x -= this.turnSpeed * dt * (0.4 + this.speed / this.maxSpeed);
-                this.angle = -0.12;
+                this.x -= this.turnSpeed * dt * (0.45 + this.speed / this.maxSpeed);
+                this.angle = -0.13;
             } else if (input.right) {
-                this.x += this.turnSpeed * dt * (0.4 + this.speed / this.maxSpeed);
-                this.angle = 0.12;
+                this.x += this.turnSpeed * dt * (0.45 + this.speed / this.maxSpeed);
+                this.angle = 0.13;
             } else {
-                this.angle *= 0.85; // vuelve al centro suavemente
+                this.angle *= 0.82;
             }
         } else {
-            this.angle *= 0.85;
+            this.angle *= 0.82;
         }
     }
 
@@ -54,44 +58,71 @@ export class Car {
         ctx.rotate(this.angle);
 
         // Sombra
-        ctx.fillStyle = 'rgba(0,0,0,0.25)';
+        ctx.fillStyle = 'rgba(0,0,0,0.3)';
         ctx.beginPath();
-        ctx.ellipse(0, this.height/2 - 5, this.width/2 + 6, 12, 0, 0, Math.PI * 2);
+        ctx.ellipse(0, this.height/2 - 4, this.width/2 + 8, 14, 0, 0, Math.PI*2);
         ctx.fill();
 
-        // Cuerpo principal (rosa sakura)
+        // Cuerpo
         ctx.fillStyle = '#ff80ab';
         ctx.beginPath();
-        ctx.roundRect(-this.width/2, -this.height/2, this.width, this.height, 10);
+        ctx.roundRect(-this.width/2, -this.height/2, this.width, this.height, 12);
         ctx.fill();
 
-        // Techo / cabina
+        // Franja
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(-this.width/2, -10, this.width, 9);
+
+        // Cabina
         ctx.fillStyle = '#f8bbd0';
         ctx.beginPath();
-        ctx.roundRect(-this.width/2 + 8, -this.height/2 + 18, this.width - 16, 36, 8);
+        ctx.roundRect(-this.width/2 + 7, -this.height/2 + 16, this.width - 14, 42, 9);
         ctx.fill();
 
         // Ventana
         ctx.fillStyle = '#81d4fa';
         ctx.beginPath();
-        ctx.roundRect(-this.width/2 + 12, -this.height/2 + 22, this.width - 24, 26, 6);
+        ctx.roundRect(-this.width/2 + 11, -this.height/2 + 20, this.width - 22, 30, 7);
         ctx.fill();
 
-        // Franja blanca
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect(-this.width/2, -8, this.width, 8);
+        // ===== CHICA ANIME =====
+        // Cabeza
+        ctx.fillStyle = '#ffe0b2';
+        ctx.beginPath();
+        ctx.arc(0, -this.height/2 + 38, 13, 0, Math.PI*2);
+        ctx.fill();
 
-        // Luces delanteras
+        // Pelo
+        ctx.fillStyle = '#6d4c41';
+        ctx.beginPath();
+        ctx.arc(0, -this.height/2 + 33, 15, Math.PI, Math.PI*2);
+        ctx.fill();
+        ctx.fillRect(-15, -this.height/2 + 33, 30, 10);
+
+        // Ojos
+        ctx.fillStyle = '#000';
+        ctx.beginPath();
+        ctx.arc(-5, -this.height/2 + 38, 2.2, 0, Math.PI*2);
+        ctx.arc(5, -this.height/2 + 38, 2.2, 0, Math.PI*2);
+        ctx.fill();
+
+        // Brillo ojos
+        ctx.fillStyle = '#fff';
+        ctx.beginPath();
+        ctx.arc(-4, -this.height/2 + 37, 0.9, 0, Math.PI*2);
+        ctx.arc(6, -this.height/2 + 37, 0.9, 0, Math.PI*2);
+        ctx.fill();
+
+        // ===== Luces =====
         ctx.fillStyle = '#fff9c4';
         ctx.beginPath();
-        ctx.roundRect(-this.width/2 + 6, this.height/2 - 22, 14, 12, 4);
-        ctx.roundRect(this.width/2 - 20, this.height/2 - 22, 14, 12, 4);
+        ctx.roundRect(-this.width/2 + 6, this.height/2 - 24, 15, 13, 4);
+        ctx.roundRect(this.width/2 - 21, this.height/2 - 24, 15, 13, 4);
         ctx.fill();
 
-        // Luces traseras
         ctx.fillStyle = '#ef5350';
-        ctx.fillRect(-this.width/2 + 6, -this.height/2 + 6, 12, 8);
-        ctx.fillRect(this.width/2 - 18, -this.height/2 + 6, 12, 8);
+        ctx.fillRect(-this.width/2 + 6, -this.height/2 + 6, 13, 9);
+        ctx.fillRect(this.width/2 - 19, -this.height/2 + 6, 13, 9);
 
         ctx.restore();
     }
