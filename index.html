@@ -10,15 +10,34 @@
     <div id="game-container">
         <canvas id="gameCanvas"></canvas>
 
-        <!-- UI simple -->
-        <div id="ui">
+        <!-- UI del juego -->
+        <div id="ui" class="hidden">
             <div id="speed">0 km/h</div>
+            <div id="score">★ 0</div>
             <div id="lap">Lap 1/3</div>
         </div>
 
+        <!-- Pantalla de inicio + selección -->
         <div id="start-screen">
             <h1>Sakura Speed</h1>
-            <p>Presiona <strong>ESPACIO</strong> o haz clic para empezar</p>
+
+            <!-- Selector de idioma -->
+            <div class="lang-selector">
+                <button class="lang-btn active" data-lang="es">Español</button>
+                <button class="lang-btn" data-lang="en">English</button>
+                <button class="lang-btn" data-lang="ja">日本語</button>
+            </div>
+
+            <div class="menu-section">
+                <h2 id="text-difficulty">Dificultad</h2>
+                <div class="difficulty-buttons">
+                    <button id="btn-basic" class="diff-btn active">Básico</button>
+                    <button id="btn-advanced" class="diff-btn">Avanzado</button>
+                </div>
+            </div>
+
+            <p id="text-start">Presiona ESPACIO o haz clic para empezar</p>
+            <p id="text-controls">Controles: W/↑ Acelerar | A/D o ← → Girar</p>
         </div>
     </div>
 
