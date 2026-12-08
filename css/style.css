@@ -1,1 +1,19 @@
+}
 
+#start-screen h1 {
+    font-size: 4rem;
+    color: #ff80ab;
+    text-shadow: 0 0 20px #ff80ab, 0 0 40px #f48fb1;
+    margin-bottom: 20px;
+    letter-spacing: 3px;
+}
+
+#start-screen p {
+    font-size: 1.4rem;
+    color: #fff;
+}
+
+#start-screen.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
