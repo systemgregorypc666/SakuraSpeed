@@ -1,6 +1,6 @@
 MIT License
 
-Copyright (c) 2026 jose gregorio hernandez calderon
+Copyright (c) 2026 jose gregorio hernandez calderon SYSTEM GREGORY PC RIF: 16541976-2
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -19,3 +19,16 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+---
+
+### Consejos extras:
+
+- En **About** del repositorio (lado derecho) pega la descripción corta que te di.
+- Agrega los topics (etiquetas):  
+  `html5` `javascript` `game` `racing-game` `anime` `canvas` `sakura-speed`
+
+Como lo vas a tener en **tu propia página web**, te recomiendo después conectarlo con:
+- **Vercel** o **Netlify** (gratis y muy fácil) para que se actualice automáticamente cada vez que subas cambios a GitHub.
+
+¿Quieres que también te genere el archivo `LICENSE` (texto completo de MIT) y la estructura de carpetas recomendada para el proyecto?
