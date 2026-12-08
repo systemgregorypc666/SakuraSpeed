@@ -10,18 +10,15 @@
     <div id="game-container">
         <canvas id="gameCanvas"></canvas>
 
-        <!-- UI del juego -->
         <div id="ui" class="hidden">
             <div id="speed">0 km/h</div>
             <div id="score">★ 0</div>
-            <div id="lap">Lap 1/3</div>
+            <div id="boost">Boost: 0</div>
         </div>
 
-        <!-- Pantalla de inicio + selección -->
         <div id="start-screen">
             <h1>Sakura Speed</h1>
 
-            <!-- Selector de idioma -->
             <div class="lang-selector">
                 <button class="lang-btn active" data-lang="es">Español</button>
                 <button class="lang-btn" data-lang="en">English</button>
@@ -31,8 +28,8 @@
             <div class="menu-section">
                 <h2 id="text-difficulty">Dificultad</h2>
                 <div class="difficulty-buttons">
-                    <button id="btn-basic" class="diff-btn active">Básico</button>
-                    <button id="btn-advanced" class="diff-btn">Avanzado</button>
+                    <button id="btn-basic" class="diff-btn active" data-diff="basic">Básico</button>
+                    <button id="btn-advanced" class="diff-btn" data-diff="advanced">Avanzado</button>
                 </div>
             </div>
 
