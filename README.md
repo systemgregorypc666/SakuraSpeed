@@ -1,8 +1,6 @@
 # SakuraSpeed
 Sakura Speed - Anime-style racing game with cute girls driving fast cars. Built with modern HTML5.  2026 
 
-# Sakura Speed
-
 **Sakura Speed** is a fun anime-style racing game where cute Japanese girls drive high-speed cars under a bright blue sky.
 
 Built with modern **HTML5**, CSS and JavaScript.
